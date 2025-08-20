@@ -2,7 +2,7 @@ import pytest
 from httpx import AsyncClient
 
 from models.tasks import TaskModel
-from tests.fixtures import setup_db, db_session, client, test_task
+from tests.fixtures import setup_db, db_session, client, test_task  # noqa
 
 
 @pytest.mark.asyncio

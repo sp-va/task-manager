@@ -1,7 +1,7 @@
 from uuid import UUID
 import typing as t
 
-from sqlalchemy import delete, update, select, desc, distinct, insert
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.tasks import TaskModel
@@ -56,7 +56,9 @@ class TaskRepository:
             task_id: UUID,
             new_status: str,
     ) -> bool:
-        task = (await self.db.execute(select(TaskModel).where(TaskModel.id == task_id))).scalar_one_or_none()
+        task = (
+            await self.db.execute(select(TaskModel).where(TaskModel.id == task_id))
+        ).scalar_one_or_none()
 
         if task is None:
             return False

@@ -10,8 +10,16 @@ import models
 
 TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"
 
-engine = create_async_engine(TEST_DATABASE_URL, connect_args={"check_same_thread": False})
-AsyncSessionLocal = async_sessionmaker(bind=engine, expire_on_commit=False, class_=AsyncSession)
+engine = create_async_engine(
+    TEST_DATABASE_URL,
+    connect_args={"check_same_thread": False}
+)
+
+AsyncSessionLocal = async_sessionmaker(
+    bind=engine,
+    expire_on_commit=False,
+    class_=AsyncSession
+)
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -43,7 +51,11 @@ async def client(db_session):
 
 @pytest.fixture
 async def test_task(db_session):
-    task = models.TaskModel(name="Тестовое задание", description="Описание тестового задания", status="in_progress")
+    task = models.TaskModel(
+        name="Тестовое задание",
+        description="Описание тестового задания",
+        status="in_progress"
+    )
     db_session.add(task)
     await db_session.commit()
     await db_session.refresh(task)
