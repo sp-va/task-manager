@@ -89,7 +89,7 @@ async def list_tasks_endpoint(
 
 @router.delete("/{task_id}")
 async def delete_task_endpoint(
-    task_id: str,
+    task_id: UUID,
     db: AsyncSession = Depends(db_session),
 ) -> None:
     await TaskService(db).delete_task(task_id)
@@ -98,7 +98,7 @@ async def delete_task_endpoint(
 
 @router.patch("/{task_id}")
 async def update_task_status(
-    task_id: str,
+    task_id: UUID,
     new_status: t.Literal[
         "in_progress",
         "completed"
