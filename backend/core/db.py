@@ -12,7 +12,7 @@ load_dotenv()
 class SessionMaker:
     def __init__(self) -> None:
         self._engine = create_async_engine(
-            url=f"postgresql+asyncpg://{os.getenv("POSTGRES_PASSWORD", "postgres")}:{os.getenv("POSTGRES_USER", "postgres")}@db:5432/{os.getenv("POSTGRES_DB", "postgres")}"
+            url=f"postgresql+asyncpg://{os.getenv("POSTGRES_USER", "postgres")}:{os.getenv("POSTGRES_PASSWORD", "postgres")}@db:5432/{os.getenv("POSTGRES_DB", "postgres")}"
         )
         self._session_factory = async_sessionmaker(
             bind=self._engine,
